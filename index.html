@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NickJohn Pokharel | Portfolio</title>
+    <meta name="description" content="NickJohn Pokharel's CET138 portfolio: notes and working examples for full stack development, HTML, CSS, Bootstrap and JavaScript.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="assets/bootstrap.bundle.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top app-nav" aria-label="Main navigation">
+        <div class="container">
+          <a class="navbar-brand" href="#home"><img class="logo" src="assets/favicon.png" width="30" height="30" alt="">NickJohn Pokharel</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item"><a class="nav-link" href="#fullstack">Full Stack</a></li>
+              <li class="nav-item"><a class="nav-link" href="#html">HTML</a></li>
+              <li class="nav-item"><a class="nav-link" href="#css">CSS</a></li>
+              <li class="nav-item"><a class="nav-link" href="#bootstrap">Bootstrap</a></li>
+              <li class="nav-item"><a class="nav-link" href="#javascript">JavaScript</a></li>
+              <li class="nav-item"><a class="nav-link" href="#contact">Form</a></li>
+              <li class="nav-item ms-lg-3"><button class="btn btn-outline-secondary btn-sm" data-theme-toggle type="button">Dark mode</button></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="name-heading">
+        <div class="container showcase">
+          <div class="bio">
+            <p class="kicker">Portfolio · CET138</p>
+            <h1 id="name-heading">NickJohn Pokharel</h1>
+            <p class="intro">I am learning to build for the web, and to trace how a click in the browser turns into saved data. Five topics follow, each with something you can try.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#fullstack">Start reading</a>
+              <a class="btn btn-outline-secondary" href="#javascript">Jump to the demos</a>
+            </div>
+            <dl class="facts">
+              <div><dt>Studying</dt><dd>Computer Systems Engineering</dd></div>
+              <div><dt>College</dt><dd>ISMT, Butwal</dd></div>
+              <div><dt>Module</dt><dd>CET138 Full Stack Development</dd></div>
+            </dl>
+          </div>
+          <img class="portrait" src="assets/photo.jpg" onerror="this.onerror=null;this.src='assets/photo.svg'" width="600" height="750" alt="NickJohn Pokharel">
+        </div>
+      </section>
+
+      <aside class="reaction" id="reaction" aria-labelledby="example-heading">
+        <div class="container example-row">
+          <div>
+            <h2 id="example-heading">Follow one click</h2>
+            <p class="mb-0">Press the button, then see which layers had to cooperate.</p>
+          </div>
+          <div>
+            <div class="d-flex align-items-center gap-3">
+              <button class="btn btn-primary" id="like" type="button">Like</button>
+              <output id="state">Not liked</output>
+            </div>
+            <p class="small mb-0 mt-2">Saved in this browser, so it survives a refresh.</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="py-5" id="fullstack">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Full stack development</h2>
+            <p class="lead">It means building every layer of a web application and getting the layers to talk. My test for whether I understand it: can I trace a button press all the way to where the data is saved, and back to the screen?</p>
+          </div>
+          <div class="row g-4 mb-5">
+            <div class="col-12 col-md-4">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Front end</h3>
+                <p class="card-text">Shows information and collects input. Anyone using the page can change this code, so it cannot be trusted to protect data.</p>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Back end</h3>
+                <p class="card-text">Applies the rules on a server and checks data again before saving it. This page is front end only, so it has none.</p>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Database</h3>
+                <p class="card-text">Keeps data for everyone who uses an app. Here, <code>localStorage</code> remembers your choice in your own browser.</p>
+              </div></div>
+            </div>
+          </div>
+          <h3 class="h5">The click, one step at a time</h3>
+          <p>This follows what happens to the Like button above.</p>
+          <ol class="flow list-unstyled" id="flow">
+            <li>You</li>
+            <li>Event</li>
+            <li>Script</li>
+            <li>Storage</li>
+            <li>Screen</li>
+          </ol>
+          <p aria-live="polite" id="flow-text">Press "Start" to walk through it.</p>
+          <button class="btn btn-outline-primary" id="flow-next" type="button">Start</button>
+          <div class="reading">
+            <details>
+              <summary>Show the code</summary>
+              <pre>liked = !liked;
+localStorage.setItem("liked", liked);
+showLike();</pre>
+            </details>
+            <a href="docs/01-fullstack.docx" download>Full write-up (Word)</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="html">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">HTML</h2>
+            <p class="lead">HTML says what each part of a page is, such as a heading, a list, a table or a form. It has no logic, so it is not a programming language. The browser turns the markup into a tree called the DOM.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-12 col-lg-6">
+              <div class="card h-100"><div class="card-body">
+              <h3 class="h5">How this page is put together</h3>
+              <pre>&lt;header&gt;  navigation
+&lt;main&gt;
+  &lt;section id="home"&gt;
+  &lt;aside id="reaction"&gt;
+  &lt;section&gt;  one per topic
+  &lt;section id="contact"&gt;
+&lt;/main&gt;
+&lt;footer&gt;</pre>
+              <p>A page made only of <code>div</code> elements could look identical. Named regions let screen reader users jump around and show the next developer what each block is for.</p>
+              </div></div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="card h-100"><div class="card-body">
+              <h3 class="h5">A table with proper headings</h3>
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <caption>What each technology does here</caption>
+                  <thead>
+                    <tr><th scope="col">Technology</th><th scope="col">Its job</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">HTML</th><td>Says what things are</td></tr>
+                    <tr><th scope="row">CSS</th><td>Controls how they look</td></tr>
+                    <tr><th scope="row">Bootstrap</th><td>Supplies a grid and ready parts</td></tr>
+                    <tr><th scope="row">JavaScript</th><td>Reacts to what you do</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The <code>scope</code> attribute tells assistive technology which column or row a cell belongs to, and the caption names the table. In the <a href="#contact">form below</a>, each label is tied to its input by matching <code>for</code> and <code>id</code>.</p>
+              </div></div>
+            </div>
+          </div>
+          <div class="reading">
+            <details>
+              <summary>Show the code</summary>
+              <pre>&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" type="email" name="email" required&gt;</pre>
+            </details>
+            <a href="docs/02-html.docx" download>Full write-up (Word)</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="css">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">CSS</h2>
+            <p class="lead">CSS decides how HTML looks and how it rearranges on different screens. When two rules disagree, specificity and then source order usually settle it.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-12 col-md-6">
+              <div class="card h-100"><div class="card-body">
+              <h3 class="h5">Grid</h3>
+              <div class="areas" aria-label="Example grid layout">
+                <span>header</span><span>side</span><span>content</span><span>footer</span>
+              </div>
+              <p class="mt-3 mb-0">Grid handles rows and columns together. These four boxes are placed by name.</p>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card h-100"><div class="card-body">
+              <h3 class="h5">Flexbox</h3>
+              <label for="width">Row width</label> <output id="percent">100%</output>
+              <input class="form-range" id="width" type="range" min="45" max="100" value="100">
+              <div class="badge-row">
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Git</span><span class="tag">DOM</span>
+              </div>
+              <p class="mt-3 mb-0">Drag the slider and the items wrap. This screen counts as <strong class="breakpoint-label"></strong>.</p>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card h-100"><div class="card-body">
+              <h3 class="h5">Animation</h3>
+              <div class="skills">
+                <p class="mb-1">Content, 90%</p>
+                <div class="skill-track" aria-hidden="true"><div class="skill-fill" style="--level: 90%"></div></div>
+                <p class="mb-1">Padding, 60%</p>
+                <div class="skill-track" aria-hidden="true"><div class="skill-fill" style="--level: 60%"></div></div>
+                <p class="mb-1">Margin, 30%</p>
+                <div class="skill-track" aria-hidden="true"><div class="skill-fill" style="--level: 30%"></div></div>
+                <p class="mt-3 mb-0">One set of keyframes, three end widths. It stays still if your system asks for reduced motion.</p>
+              </div>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card h-100 hover-card" tabindex="0"><div class="card-body">
+                <h3 class="h5">Hover and focus</h3>
+                <p class="card-text">Point at this box, or Tab to it. It lifts without pushing anything else around, so keyboard users get the same feedback.</p>
+              </div></div>
+            </div>
+          </div>
+          <div class="reading">
+            <details>
+              <summary>Show the code</summary>
+              <pre>.areas {
+  display: grid;
+  grid-template-areas: "head head" "side main" "foot foot";
+}</pre>
+            </details>
+            <a href="docs/03-css.docx" download>Full write-up (Word)</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="bootstrap">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Bootstrap</h2>
+            <p class="lead">A free framework of ready-made classes and components. Underneath it is ordinary CSS, so changing how something looks still takes CSS knowledge.</p>
+          </div>
+          <p><output id="grid-size"></output></p>
+          <div class="row g-4 mb-4">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Twelve units</h3>
+                <p class="card-text">Each row splits into 12. These cards use <code>col-12 col-md-6 col-lg-4</code>: one, two, then three across.</p>
+                <a class="btn btn-outline-primary" href="#fullstack">Back to the start</a>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Ready parts</h3>
+                <p class="card-text">The menu, cards, table and form here are Bootstrap components with my own styling on top.</p>
+                <a class="btn btn-outline-primary" href="#contact">Open the form</a>
+              </div></div>
+            </div>
+            <div class="col-12 col-lg-4">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">When to use it</h3>
+                <p class="card-text">Good for dashboards, prototypes and team work. For a very small or unusual design, plain CSS is the better choice.</p>
+                <a class="btn btn-outline-primary" href="#javascript">On to JavaScript</a>
+              </div></div>
+            </div>
+          </div>
+          <h3 class="h5">Buttons</h3>
+          <p><output id="variant">Press one to see the classes behind it.</output></p>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button class="btn btn-primary" type="button">Primary</button>
+            <button class="btn btn-secondary" type="button">Secondary</button>
+            <button class="btn btn-success" type="button">Success</button>
+            <button class="btn btn-danger" type="button">Danger</button>
+            <button class="btn btn-warning" type="button">Warning</button>
+            <button class="btn btn-outline-primary btn-sm" type="button">Small</button>
+            <button class="btn btn-outline-primary btn-lg" type="button">Large</button>
+          </div>
+          <div class="reading">
+            <details>
+              <summary>Show the code</summary>
+              <pre>&lt;div class="col-12 col-md-6 col-lg-4"&gt;
+  &lt;div class="card h-100"&gt;…&lt;/div&gt;
+&lt;/div&gt;</pre>
+            </details>
+            <a href="docs/04-bootstrap.docx" download>Full write-up (Word)</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="javascript">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">JavaScript</h2>
+            <p class="lead">JavaScript decides what happens when someone does something. It finds elements in the DOM and changes them. The <a href="#reaction">Like button</a> is one example; here are a few more.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-12 col-md-6">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Counter</h3>
+                <p class="display-6" id="count-value" aria-live="polite">0</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-outline-primary" id="down" type="button">Decrease</button>
+                  <button class="btn btn-primary" id="count-up" type="button">Increase</button>
+                  <button class="btn btn-outline-secondary" id="count-reset" type="button">Reset</button>
+                </div>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Coin toss</h3>
+                <output class="d-block fs-3 mb-3" id="coin">Not tossed</output>
+                <button class="btn btn-primary" id="toss" type="button">Toss</button>
+                <p class="mt-3 mb-0">A random number under 0.5 counts as heads.</p>
+              </div></div>
+            </div>
+            <div class="col-12">
+              <div class="card"><div class="card-body">
+                <h3 class="h5 card-title">Calculator</h3>
+                <form class="row g-3 align-items-end" id="calc">
+                  <div class="col-md-3">
+                    <label for="a">First number</label>
+                    <input class="form-control" id="a" type="number" step="any" required>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="op">Operation</label>
+                    <select class="form-select" id="op">
+                      <option value="+">Add</option>
+                      <option value="-">Subtract</option>
+                      <option value="*">Multiply</option>
+                      <option value="/">Divide</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="b">Second number</label>
+                    <input class="form-control" id="b" type="number" step="any" required>
+                  </div>
+                  <div class="col-md-3"><button class="btn btn-primary" type="submit">Work it out</button></div>
+                </form>
+                <output class="d-block fw-bold mt-3" for="a op b" id="answer"></output>
+                <p class="mb-0 mt-2">Dividing by zero gets a message instead of a number.</p>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Show and hide</h3>
+                <button class="btn btn-outline-primary mb-3" id="toggle-btn" type="button" aria-controls="hidden-text" aria-expanded="false">Show text</button>
+                <p class="d-none mb-0" id="hidden-text">The script adds and removes one class, <code>d-none</code>, and updates <code>aria-expanded</code> to match.</p>
+              </div></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="card h-100"><div class="card-body">
+                <h3 class="h5 card-title">Checking input</h3>
+                <label class="form-label" for="validator-input">Your name</label>
+                <input class="form-control mb-3" id="validator-input" type="text" autocomplete="off">
+                <button class="btn btn-outline-primary" id="validator-btn" type="button">Check</button>
+                <p class="mt-3 mb-0" id="validator-msg" aria-live="polite"></p>
+              </div></div>
+            </div>
+            <div class="col-12">
+              <div class="card"><div class="card-body">
+                <h3 class="h5 card-title">Theme</h3>
+                <p class="card-text">Switches the whole page between light and dark, and remembers the choice with <code>localStorage</code>.</p>
+                <button class="btn btn-outline-primary" data-theme-toggle type="button">Dark mode</button>
+              </div></div>
+            </div>
+          </div>
+          <div class="reading">
+            <details>
+              <summary>Show the code</summary>
+              <pre>if (op === "/" &amp;&amp; b === 0) return "You cannot divide by zero";</pre>
+            </details>
+            <a href="docs/05-javascript.docx" download>Full write-up (Word)</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5" id="contact">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title">Try the form</h2>
+            <p class="lead">The browser checks what you type. Nothing is sent or stored, so made-up details are fine.</p>
+          </div>
+          <div class="card form-card"><div class="card-body">
+              <form id="contact-form" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="name">Name</label>
+                  <input class="form-control" id="name" name="name" type="text" required aria-describedby="name-error">
+                  <div class="invalid-feedback" id="name-error">Add your name.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="email">Email</label>
+                  <input class="form-control" id="email" name="email" type="email" required aria-describedby="email-error">
+                  <div class="invalid-feedback" id="email-error">That does not look like an email address.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="message">Message</label>
+                  <textarea class="form-control" id="message" name="message" rows="4" minlength="10" required aria-describedby="message-error"></textarea>
+                  <div class="invalid-feedback" id="message-error">Write at least 10 characters.</div>
+                </div>
+                <button class="btn btn-primary" type="submit">Check my entries</button>
+              </form>
+              <div class="mt-3" id="form-status" role="status"></div>
+          </div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-4">
+      <div class="container">© <span id="year"></span> NickJohn Pokharel · CET138</div>
+    </footer>
+  </body>
+</html>
