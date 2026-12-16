@@ -557,16 +557,19 @@ onClick("toss", () => {
   const heads = Math.random() < 0.5;
   const result = heads ? "Heads" : "Tails";
   const from = coinAngle;
-  // spin forward at least 5 full turns, then settle on the chosen face
-  coinAngle = Math.ceil((from + 1800) / 360) * 360 + (heads ? 0 : 180);
+  // Visitors who asked for reduced motion still get the flip (it is the point of the demo),
+  // but a shorter one with no throw: just the spin in place.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // spin forward at least 5 full turns (3 when calm), then settle on the chosen face
+  coinAngle = Math.ceil((from + (calm ? 1080 : 1800)) / 360) * 360 + (heads ? 0 : 180);
   coinBody.style.transform = `rotateX(${coinAngle}deg)`;
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !coinBody.animate) {
+  if (!coinBody.animate) {
     show("coin", result);
     return;
   }
 
-  const duration = 1500;
+  const duration = calm ? 900 : 1500;
   tossButton.disabled = true;
   show("coin", "Tossing…");
 
@@ -576,6 +579,7 @@ onClick("toss", () => {
     { transform: `rotateX(${coinAngle}deg) rotateY(0deg)` },
   ], { duration, easing: "cubic-bezier(.3, .55, .45, 1)" });
 
+  if (!calm) {
   // up fast, slow at the top, down faster, then a small bounce on landing
   coinArc.animate([
     { transform: "translateY(0) scale(1)", easing: "cubic-bezier(.2, .7, .4, 1)" },
@@ -592,6 +596,7 @@ onClick("toss", () => {
     { transform: "scale(.9)", opacity: 0.14, offset: 0.94 },
     { transform: "scale(1)", opacity: 0.18 },
   ], { duration });
+  }
 
   setTimeout(() => {
     show("coin", result);
