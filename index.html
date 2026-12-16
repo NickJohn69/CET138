@@ -65,7 +65,6 @@
               <div><dt>Studying</dt><dd>Computer Systems Engineering</dd></div>
               <div><dt>College</dt><dd>ISMT, Butwal</dd></div>
               <div><dt>Learning</dt><dd>Full stack web development</dd></div>
-              <div><dt>Code</dt><dd><a href="https://github.com/NickJohn69" target="_blank" rel="noopener">github.com/NickJohn69<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
             </dl>
           </div>
           <img class="portrait" src="assets/photo.jpg" onerror="this.onerror=null;this.src='assets/photo.svg'" width="600" height="750" alt="NickJohn Pokharel">
@@ -342,22 +341,31 @@ showLike();</pre>
           </div>
           <div class="row g-4">
             <div class="col-12 col-md-6">
-              <div class="card h-100"><div class="card-body">
+              <div class="card h-100"><div class="card-body tool">
                 <h3 class="h5 card-title">Counter</h3>
-                <p class="display-6" id="count-value" aria-live="polite">0</p>
-                <div class="d-flex flex-wrap gap-2">
+                <p class="counter-value" id="count-value" aria-live="polite">0</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
                   <button class="btn btn-outline-primary" id="down" type="button">Decrease</button>
-                  <button class="btn btn-primary" id="count-up" type="button">Increase</button>
                   <button class="btn btn-outline-secondary" id="count-reset" type="button">Reset</button>
+                  <button class="btn btn-primary" id="count-up" type="button">Increase</button>
                 </div>
               </div></div>
             </div>
             <div class="col-12 col-md-6">
-              <div class="card h-100"><div class="card-body">
+              <div class="card h-100"><div class="card-body tool">
                 <h3 class="h5 card-title">Coin toss</h3>
-                <output class="d-block fs-3 mb-3" id="coin">Not tossed</output>
+                <div class="coin-stage" aria-hidden="true">
+                  <div class="coin-shadow" id="coin-shadow"></div>
+                  <div class="coin-arc" id="coin-arc">
+                    <div class="coin" id="coin-body">
+                      <div class="coin-face coin-heads">H</div>
+                      <div class="coin-face coin-tails">T</div>
+                    </div>
+                  </div>
+                </div>
+                <output class="coin-result" id="coin">Not tossed</output>
                 <button class="btn btn-primary" id="toss" type="button">Toss</button>
-                <p class="mt-3 mb-0">A random number under 0.5 counts as heads.</p>
+                <p class="note">A random number under 0.5 counts as heads.</p>
               </div></div>
             </div>
             <div class="col-12">
@@ -387,14 +395,14 @@ showLike();</pre>
                 <p class="mb-0 mt-2">Dividing by zero gets a message instead of a number.</p>
               </div></div>
             </div>
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 col-lg-4">
               <div class="card h-100"><div class="card-body">
                 <h3 class="h5 card-title">Show and hide</h3>
                 <button class="btn btn-outline-primary mb-3" id="toggle-btn" type="button" aria-controls="hidden-text" aria-expanded="false">Show text</button>
                 <p class="d-none mb-0" id="hidden-text">The script adds and removes one class, <code>d-none</code>, and updates <code>aria-expanded</code> to match.</p>
               </div></div>
             </div>
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 col-lg-4">
               <div class="card h-100"><div class="card-body">
                 <h3 class="h5 card-title">Checking input</h3>
                 <label class="form-label" for="validator-input">Your name</label>
@@ -403,10 +411,10 @@ showLike();</pre>
                 <p class="mt-3 mb-0" id="validator-msg" aria-live="polite"></p>
               </div></div>
             </div>
-            <div class="col-12">
-              <div class="card"><div class="card-body">
+            <div class="col-12 col-lg-4">
+              <div class="card h-100"><div class="card-body">
                 <h3 class="h5 card-title">Theme</h3>
-                <p class="card-text">Switches the whole page between light and dark, and remembers the choice with <code>localStorage</code>.</p>
+                <p class="card-text">Light or dark, remembered with <code>localStorage</code>.</p>
                 <button class="btn btn-outline-primary" data-theme-toggle type="button">Dark mode</button>
               </div></div>
             </div>
@@ -538,7 +546,58 @@ const setCount = (value) => show("count-value", (count = value));
 onClick("down", () => setCount(count - 1));
 onClick("count-up", () => setCount(count + 1));
 onClick("count-reset", () => setCount(0));
-onClick("toss", () => show("coin", Math.random() < 0.5 ? "Heads" : "Tails"));
+/* Coin: the result is decided first, then the coin spins and lands on it. */
+const coinBody = byId("coin-body");
+const coinArc = byId("coin-arc");
+const coinShadow = byId("coin-shadow");
+const tossButton = byId("toss");
+let coinAngle = 0; // total rotation so far; heads sits at a multiple of 360, tails at 180 past it
+
+onClick("toss", () => {
+  const heads = Math.random() < 0.5;
+  const result = heads ? "Heads" : "Tails";
+  const from = coinAngle;
+  // spin forward at least 5 full turns, then settle on the chosen face
+  coinAngle = Math.ceil((from + 1800) / 360) * 360 + (heads ? 0 : 180);
+  coinBody.style.transform = `rotateX(${coinAngle}deg)`;
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !coinBody.animate) {
+    show("coin", result);
+    return;
+  }
+
+  const duration = 1500;
+  tossButton.disabled = true;
+  show("coin", "Tossing…");
+
+  coinBody.animate([
+    { transform: `rotateX(${from}deg) rotateY(0deg)` },
+    { transform: `rotateX(${(from + coinAngle) / 2}deg) rotateY(14deg)`, offset: 0.5 },
+    { transform: `rotateX(${coinAngle}deg) rotateY(0deg)` },
+  ], { duration, easing: "cubic-bezier(.3, .55, .45, 1)" });
+
+  // up fast, slow at the top, down faster, then a small bounce on landing
+  coinArc.animate([
+    { transform: "translateY(0) scale(1)", easing: "cubic-bezier(.2, .7, .4, 1)" },
+    { transform: "translateY(-72px) scale(1.2)", offset: 0.48, easing: "cubic-bezier(.6, 0, .8, .4)" },
+    { transform: "translateY(0) scale(1)", offset: 0.88, easing: "ease-out" },
+    { transform: "translateY(-8px) scale(1.02)", offset: 0.94, easing: "ease-in" },
+    { transform: "translateY(0) scale(1)" },
+  ], { duration });
+
+  coinShadow.animate([
+    { transform: "scale(1)", opacity: 0.18, easing: "cubic-bezier(.2, .7, .4, 1)" },
+    { transform: "scale(.55)", opacity: 0.07, offset: 0.48, easing: "cubic-bezier(.6, 0, .8, .4)" },
+    { transform: "scale(1)", opacity: 0.18, offset: 0.88 },
+    { transform: "scale(.9)", opacity: 0.14, offset: 0.94 },
+    { transform: "scale(1)", opacity: 0.18 },
+  ], { duration });
+
+  setTimeout(() => {
+    show("coin", result);
+    tossButton.disabled = false;
+  }, duration);
+});
 
 /* ---------- Calculator ---------- */
 function calculate(a, op, b) {
