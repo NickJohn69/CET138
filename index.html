@@ -79,10 +79,9 @@
           </div>
           <div>
             <div class="d-flex align-items-center gap-3">
-              <button class="btn btn-primary" id="like" type="button">Like</button>
-              <output id="state">Not liked</output>
+              <button class="btn btn-outline-primary" id="like" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10h4zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg><span>Like</span></button>
+              <button class="btn btn-outline-danger" id="dislike" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3h4v11h-4zM17 14l-4 8a3 3 0 0 1-3-3v-4H4a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.4 3H17"/></svg><span>Dislike</span></button>
             </div>
-            <p class="small mb-0 mt-2">Saved in this browser, so it survives a refresh.</p>
           </div>
         </div>
       </aside>
@@ -345,9 +344,9 @@ showLike();</pre>
                 <h3 class="h5 card-title">Counter</h3>
                 <p class="counter-value" id="count-value" aria-live="polite">0</p>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
-                  <button class="btn btn-outline-primary" id="down" type="button">Decrease</button>
-                  <button class="btn btn-outline-secondary" id="count-reset" type="button">Reset</button>
-                  <button class="btn btn-primary" id="count-up" type="button">Increase</button>
+                  <button class="btn btn-danger btn-round" id="down" type="button" aria-label="Decrease"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                  <button class="btn btn-outline-secondary btn-round" id="count-reset" type="button" aria-label="Reset"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+                  <button class="btn btn-success btn-round" id="count-up" type="button" aria-label="Increase"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
                 </div>
               </div></div>
             </div>
@@ -510,16 +509,22 @@ themeButtons.forEach((button) => {
 
 /* ---------- Like button ---------- */
 let liked = load("liked") === "true";
+let disliked = load("disliked") === "true";
 
 function showLike() {
-  show("state", liked ? "Liked" : "Not liked");
-  show("like", liked ? "Unlike" : "Like");
+  byId("like").setAttribute("aria-pressed", liked);
+  byId("dislike").setAttribute("aria-pressed", disliked);
 }
 
 showLike();
 onClick("like", () => {
   liked = !liked;
   save("liked", liked);
+  showLike();
+});
+onClick("dislike", () => {
+  disliked = !disliked;
+  save("disliked", disliked);
   showLike();
 });
 
