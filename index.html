@@ -517,7 +517,7 @@ themeButtons.forEach((button) => {
 
 /* ---------- Like button ---------- */
 let liked = load("liked") === "true";
-let disliked = load("disliked") === "true";
+let disliked = load("disliked") === "true" && !liked;
 
 function showLike() {
   byId("like").setAttribute("aria-pressed", liked);
@@ -527,11 +527,15 @@ function showLike() {
 showLike();
 onClick("like", () => {
   liked = !liked;
+  if (liked) disliked = false;
   save("liked", liked);
+  save("disliked", disliked);
   showLike();
 });
 onClick("dislike", () => {
   disliked = !disliked;
+  if (disliked) liked = false;
+  save("liked", liked);
   save("disliked", disliked);
   showLike();
 });
